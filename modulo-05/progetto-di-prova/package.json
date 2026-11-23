@@ -1,0 +1,12 @@
+{
+  "name": "monorepo-negozio",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Monorepo di prova per il modulo 5: API, interfaccia web, log e un CLAUDE.md da mettere a dieta",
+  "scripts": {
+    "test": "node --test --test-reporter=tap packages/*/tests/*.test.js",
+    "test:api": "node --test --test-reporter=tap packages/api/tests/*.test.js",
+    "test:web": "node --test --test-reporter=tap packages/web/tests/*.test.js"
+  }
+}

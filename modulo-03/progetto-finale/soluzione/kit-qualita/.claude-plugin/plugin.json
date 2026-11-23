@@ -1,0 +1,8 @@
+{
+  "name": "kit-qualita",
+  "description": "Controlli di qualità prima di una pull request: skill, revisore di sicurezza e blocco del force push",
+  "version": "1.0.0",
+  "author": {
+    "name": "[Nome]"
+  }
+}

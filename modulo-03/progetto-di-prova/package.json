@@ -1,0 +1,9 @@
+{
+  "name": "progetto-di-prova",
+  "version": "1.0.0",
+  "description": "Piccolo progetto per i laboratori del corso su skill, subagent, hook e plugin",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

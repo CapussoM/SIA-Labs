@@ -1,0 +1,14 @@
+{
+  "name": "marketplace-corso",
+  "description": "Plugin del nostro team",
+  "owner": {
+    "name": "[Nome]"
+  },
+  "plugins": [
+    {
+      "name": "kit-corso",
+      "source": "./plugins/kit-corso",
+      "description": "Skill, agenti e hook del corso"
+    }
+  ]
+}

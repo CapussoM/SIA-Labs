@@ -1,0 +1,14 @@
+{
+  "name": "marketplace-qualita",
+  "description": "Marketplace della coppia per il progetto finale",
+  "owner": {
+    "name": "[Nomi della coppia]"
+  },
+  "plugins": [
+    {
+      "name": "kit-qualita",
+      "source": "./plugins/kit-qualita",
+      "description": "Controlli di qualità prima di una pull request"
+    }
+  ]
+}

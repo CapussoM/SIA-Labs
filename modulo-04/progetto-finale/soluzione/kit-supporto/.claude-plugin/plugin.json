@@ -1,0 +1,8 @@
+{
+  "name": "kit-supporto",
+  "description": "Server MCP delle segnalazioni del supporto e skill di triage",
+  "version": "1.0.0",
+  "author": {
+    "name": "[Nomi della coppia]"
+  }
+}

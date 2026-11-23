@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "titolo": "Il pagamento con carta fallisce al checkout",
+    "priorita": "alta",
+    "stato": "aperta",
+    "area": "checkout",
+    "aperta_il": "2026-11-16"
+  },
+  {
+    "id": 2,
+    "titolo": "Lo sconto BENVENUTO viene applicato due volte",
+    "priorita": "alta",
+    "stato": "aperta",
+    "area": "carrello",
+    "aperta_il": "2026-11-17"
+  },
+  {
+    "id": 3,
+    "titolo": "Immagine del prodotto 'Zaino da città' non si carica",
+    "priorita": "bassa",
+    "stato": "aperta",
+    "area": "catalogo",
+    "aperta_il": "2026-11-17"
+  },
+  {
+    "id": 4,
+    "titolo": "Email di conferma ordine in inglese invece che in italiano",
+    "priorita": "media",
+    "stato": "in_corso",
+    "area": "email",
+    "aperta_il": "2026-11-15"
+  },
+  {
+    "id": 5,
+    "titolo": "Il totale non include le spese di spedizione",
+    "priorita": "alta",
+    "stato": "in_corso",
+    "area": "carrello",
+    "aperta_il": "2026-11-14"
+  },
+  {
+    "id": 6,
+    "titolo": "Ricerca prodotti lenta con più di due parole",
+    "priorita": "media",
+    "stato": "aperta",
+    "area": "catalogo",
+    "aperta_il": "2026-11-18"
+  },
+  {
+    "id": 7,
+    "titolo": "Pulsante 'Rimuovi' non funziona da mobile",
+    "priorita": "media",
+    "stato": "aperta",
+    "area": "carrello",
+    "aperta_il": "2026-11-18"
+  },
+  {
+    "id": 8,
+    "titolo": "Errore 500 sulla pagina dei resi",
+    "priorita": "alta",
+    "stato": "aperta",
+    "area": "resi",
+    "aperta_il": "2026-11-19"
+  },
+  {
+    "id": 9,
+    "titolo": "Refuso nella pagina 'Chi siamo'",
+    "priorita": "bassa",
+    "stato": "chiusa",
+    "area": "contenuti",
+    "aperta_il": "2026-11-10"
+  },
+  {
+    "id": 10,
+    "titolo": "Avviso di disponibilità non arriva per la borraccia termica",
+    "priorita": "media",
+    "stato": "aperta",
+    "area": "notifiche",
+    "aperta_il": "2026-11-19"
+  },
+  {
+    "id": 11,
+    "titolo": "Fattura PDF senza partita IVA del cliente",
+    "priorita": "media",
+    "stato": "in_corso",
+    "area": "fatturazione",
+    "aperta_il": "2026-11-13"
+  },
+  {
+    "id": 12,
+    "titolo": "Il filtro per categoria 'casa' mostra anche le borse",
+    "priorita": "bassa",
+    "stato": "aperta",
+    "area": "catalogo",
+    "aperta_il": "2026-11-20"
+  }
+]

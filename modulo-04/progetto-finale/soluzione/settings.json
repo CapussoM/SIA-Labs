@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_kit-supporto_segnalazioni__cerca_segnalazioni"
+    ],
+    "ask": [
+      "mcp__plugin_kit-supporto_segnalazioni__aggiorna_stato"
+    ]
+  }
+}

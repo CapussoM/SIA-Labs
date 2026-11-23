@@ -1,0 +1,8 @@
+{
+  "name": "kit-corso",
+  "description": "Skill, agenti e hook del corso Estendere Claude Code",
+  "version": "1.2.0",
+  "author": {
+    "name": "[Nome]"
+  }
+}

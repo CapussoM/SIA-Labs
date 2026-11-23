@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Controlla se tutti i compiti richiesti dall'utente sono completi. Se no, rispondi con {\"ok\": false, \"reason\": \"cosa manca\"}."
+          }
+        ]
+      }
+    ]
+  }
+}

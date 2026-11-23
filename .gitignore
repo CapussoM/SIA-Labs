@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+# copie di lavoro dei gruppi (ognuna ha un proprio repository Git)
+modulo-02/01_POSTAZIONI/

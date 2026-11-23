@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "segnalazioni": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/server.js"],
+      "env": {
+        "SEGNALAZIONI_FILE": "${CLAUDE_PROJECT_DIR}/segnalazioni.json"
+      }
+    }
+  }
+}
