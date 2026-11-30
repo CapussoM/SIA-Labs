@@ -1,0 +1,59 @@
+Gruppo A
+Funzione: nome e scopo in una riga
+CalcolaRimborso , calcola il rimborso per trasferte i
+Input:
+* campo: tipo, valori ammessi nrGiorni : int ruolo : string Dirigente, quadro, impiegato mezzo: string aereo, AUTO_PROPRIA kM int > 0 Biglietto float > 0 Estero Bool True, False pernottamenti array[float] ARRAY[float] pasti
+Regole (nell'ordine in cui si applicano):
+R1 Se i giorni di pernottamento sono maggiori o uguali del numero totale di giorni della trasferta, ritorna l'errore "PERNOTTAMENTI_NON_VALIDI". In caso di errore il calcolo viene interrotto.
+R2 Se il mezzo è di tipo "AEREO" ed i chilometri sono minori o uguali a 300, ritorna l'errore "AEREO_NON_AUTORIZZATO". In caso di errore il calcolo viene interrotto.
+R3 sE IL MEZZO UTILIZZATO è "AUTO_PROPRIA", i km fino a 500 vengono pagati 0.3 per chilometro, i successivi 0.2 al km.
+R4 Se il mezzo utilizzato è l'aereo il costo del viaggio è pari al costo del biglietto.
+R5 Per l'alloggio, se ruolo è "DIRIGENTE", in caso si è all'estero ogni giorno viene pagato al massimo 130 altrimenti 90
+R6 Per l'alloggio, se ruolo NON è "DIRIGENTE", in caso si è all'estero ogni giorno viene pagato al massimo 195 altrimenti 135
+R7 Il pasto viene normalizzato in base al ruolo, ma manca la regola. Per ogni giorno sono previsti due pasti.
+R8 La diaria se sono all'estero ed il nrGiorni è maggiore o uguale a 2 è pari al numero di giorni per 20 euro.
+R9 Il totale è la somma del viaggio, alloggio, pasti e diaria. E' previsto un tetto massimo solo per gli impiegati di 1500 ed i quadri di 2500
+R10 Il totale viene arrotondato al secondo decimale.
+Output: campi, formato, casi di errore
+{
+rimborso: float,
+dettaglio:
+{
+viaggio: float,
+alloggio: float,
+pasti: float,
+diaria: folat
+},
+tagliato: bool,
+errore: string
+}
+Esempi (almeno due, con il risultato atteso):
+1.
+{
+rimborso: 1500,
+dettaglio:
+{
+viaggio: 900,
+alloggio: 900,
+pasti: 100,
+diaria: 500
+},
+tagliato: true,
+errore: ''
+}
+2. 
+{
+rimborso: 4000,
+dettaglio:
+{
+viaggio: 1000,
+alloggio: 1000,
+pasti: 1000,
+diaria: 1000
+},
+tagliato: false,
+errore: ''
+}
+
+
+

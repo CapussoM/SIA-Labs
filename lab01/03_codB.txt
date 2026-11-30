@@ -1,0 +1,101 @@
+nrGiorni : int
+ruolo : string Dirigente, quadro, impiegato
+mezzo: string aereo, AUTO_PROPRIA
+kM int > 0
+Biglietto float > 0
+Estero Bool True, False
+pernottamenti array[float]
+ARRAY[float] pasti
+{
+rimborso: float,
+dettaglio:
+{
+viaggio: float,
+alloggio: float,
+pasti: float,
+diaria: float
+},
+tagliato: bool,
+errore: string
+}
+if nrGiorni>=LEN( pernottamenti ) then
+output.errore = "PERNOTTAMENTI_NON_VALIDI"
+if mezzo='aereo' and km<=300 then
+output.errore = "AEREO_NON_AUTORIZZATO"
+if output.errore == '' then
+
+begin
+if mezzo='auto_propria' then
+
+begin
+if km > 500 then
+dettaglio.viaggio = 500 * 0.3 + (km-500) * 0.2
+else
+dettaglio.viaggio = km * 0.3		
+end
+else
+dettaglio.viaggio = biglietto
+if estero then
+  for i=0 to len(pernottamenti) do
+    begin	
+      if ruolo=dirigente then
+	    begin
+	      if pernottamenti[i] > 130 then 
+		    pernottamenti[i] = 130 
+		end
+	  else
+	    begin
+	      if pernottamenti[i] > 195 then 
+		    pernottamenti[i] = 195 
+		end;	  
+      i++
+    end;
+else		
+  for i=0 to len(pernottamenti) do
+    begin	
+      if ruolo=dirigente then
+	    begin
+	      if pernottamenti[i] > 90 then 
+		    pernottamenti[i] = 90 
+		end
+	  else
+	    begin
+	      if pernottamenti[i] > 135 then 
+		    pernottamenti[i] = 135 
+		end;	  
+      i++
+    end;		
+
+//R7: manca la regola
+
+if estero and nrGiorni>=2 then
+  dettaglio.diaria = nrGiorni * 20
+  
+  for i=0 to len(pernottamenti) do
+    begin	
+      dettaglio.alloggio += pernottamenti[i]			
+      i++
+    end;	  
+
+  for i=0 to len(pasti) do
+    begin	
+      dettaglio.pasti += pasti[i]			
+      i++
+    end;
+  
+  rimborso = dettaglio.alloggio + dettaglio.pasti + dettaglio.viaggio + dettaglio.diaria
+  if ( ruolo = impiegato ) and ( rimborso > 1500 ) then  
+    begin
+	  rimborso = 1500
+	  tagliato = true
+	end
+  else
+    if ( ruolo = quadro ) and ( rimborso > 2500 ) then  
+      begin
+	    rimborso = 2500	  
+	  	tagliato = true
+	  end
+	end
+
+  rimborso = ROUND( rimborso, 2 )
+end

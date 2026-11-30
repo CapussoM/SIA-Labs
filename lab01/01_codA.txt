@@ -1,0 +1,45 @@
+Codice A
+var errore
+VAR tariffa
+errore = ''
+if pesoKg > 50 then
+errore := 'PESO_ECCESSIVO'
+if destinazione = 'EXTRA_UE ' and express then
+errore := 'EXPRESS_NON_DISPONIBILE'
+if destinazione = 'ITALIA'
+tariffa=5
+else if destinazione = 'UE'
+tariffa=12
+else if destinazione = 'EXTRA_UE'
+tariffa=25
+if pesoKg > 2 then
+if destinazione = "ITALIA"
+tariffa = tariffa + ROUND_UP( pesoKg - 2 ) * 1.5
+ELSE
+tariffa = tariffa + ROUND_UP( pesoKg - 2 ) * 3
+if isole and destinazione = "ITALIA" then
+tariffa = tariffa + 4
+tariffa_express = tariffa
+if express then
+tariffa = tariffa *2
+if totaleCarrello >= 50 and destinazione = 'ITALIA' then
+if express then
+tariffa = tariffa_express
+else
+tariffa = 0
+if totaleCarrello >= 100 and destinazione = 'UE' then
+if express then
+tariffa = tariffa_express
+else
+tariffa = 0
+IF CLIENTE = 'PREMIUM' AND pesoKg < 30 THEN
+tariffa = tariffa - ( tariffa / 100 * 20 )
+if tariffa < 4.5 and tariffa <> 0 then
+tariffa = 4.5
+tariffa_orig = tariffa
+tariffa_dec = tariffa_orig * 100 - int ( tariffa * 100 )
+if tarifa_dec >= 0.5 then
+tariffa = int( tariffa_orig * 100 + 1 ) / 100
+else
+tariffa = int( tariffa_orig * 100 ) / 100
+return { tariffa, tariffa = 0, errore }

@@ -1,0 +1,112 @@
+RECORD Ret
+{
+rimborso: float,
+dettaglio:
+{
+viaggio: float,
+alloggio: float,
+pasti: float,
+diaria: folat
+},
+tagliato: bool,
+errore: string
+}
+FUNCTION CalcolaRimborso (INT NrGiorni, STRING Ruolo, STRING Mezzo, INT Km, FLOAT Biglietto, BOOL Estero,
+ARRAY[float] pernottamenti, ARRAY[float] pasti
+RET ValoreRitorno
+IF pernottamenti.count >= NrGiorni
+ret ValoreRitorno.Errore := "PERNOTTAMENTI_NON_VALIDI"
+ELSE
+ IF mezzo='aereo' and km<=300
+    ret ValoreRitorno.Errore := "AEREO_NON_AUTORIZZATO"
+
+ ELSE 
+    
+    FLOAT Viaggio
+    Viaggio := 0
+
+    IF Mezzo="AUTO_PROPRIA"
+       IF Km <= 500
+          Viaggio = Km * 0,30
+       ELSE
+          Viaggio = 500 * 0,30
+          Viaggio = Viaggio + ((Km-500) *0,20)
+       ENDIF
+    ELSE
+       Viaggio = Biglietto 
+    ENDIF
+
+    FLOAT Alloggio
+    Alloggio := 0
+
+    Per tutti gli elementi di Pernottamenti
+       IF Ruolo<>"DIRIGENTE"
+          IF Estero=false
+             IF Pernottamente.elemento >= 90
+                Alloggio := Alloggio + 90
+             ELSE
+                Alloggio := Alloggio + Pernottamente.elemento
+             ENDIF 
+          ELSE
+             IF Pernottamente.elemento >= 130
+                Alloggio := Alloggio + 130
+             ELSE
+                Alloggio := Alloggio + Pernottamente.elemento
+             ENDIF 
+          ENDIF
+       ELSE
+          IF Estero=false
+             IF Pernottamente.elemento >= 135
+                Alloggio := Alloggio + 135
+             ELSE
+                Alloggio := Alloggio + Pernottamente.elemento
+             ENDIF 
+          ELSE
+             IF Pernottamente.elemento >= 195
+                Alloggio := Alloggio + 195
+             ELSE
+                Alloggio := Alloggio + Pernottamente.elemento
+             ENDIF 
+          ENDIF
+       ENDIF
+
+    FLOAT Pasti
+    Pasti := 0
+    
+    // Forza pasti a importo massimo 30 per dirigenti e quadri, 25 per gli altri. Tutti i valori ordinati descending
+    ARRAY FLOAT PastiNormalizzato
+PastiNormalizzato := NormalizzaArrayPasti(pasti, ruolo)
+    NrPastiTotali := NrGiorni * 2
+    FOR xx = 1 TO NrPastiTotali
+       Pasti := Pasti + PastiNormalizzato.elemento
+    NEXY
+
+    FLOAT Diaria
+    
+    Diaria :=  0
+    IF estero=true and NrGiorni>=2
+       Diaria = NrGiorni * 20
+    ENDIF
+
+    FLOAT Totale
+    BOOL Tagliato
+    
+    Totale := Viaggio + Alloggio + Pasti + Diaria
+    IF Ruolo=IMPIEGATO
+       IF Totale > 1500
+          Totale = 1500
+          Tagliato = true
+       ENDIF 
+    ELSE
+       IF Ruolo=QUADRO
+          IF Totale > 2500
+             Totale = 2500
+             Tagliato = true
+          ENDIF 
+       ENDIF
+    ENDIF
+
+    Totale := ROUND(Totale,2)
+
+    ValoreRitorno := componi record di ritorno...
+RETURN ValoreRitorno

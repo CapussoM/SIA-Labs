@@ -1,0 +1,63 @@
+Codice B
+output.prezzo = 0
+output.tariffa = ''
+output.errore = null
+if visita.giorno == LUN then
+output.errore = MUSEO_CHIUSO
+else
+if (visita.orario > 18:00) or (visita.orario < 9:00) then
+output.errore = FUORI_ORARIO
+if output.errore == '' then
+begin
+if visita.giorno IN ( MAR, MER, GIO, VEN ) then
+output.prezzo = 15.00
+else
+output.prezzo = 18.00
+pGiorno = output.prezzo
+
+if visita.eta < 6
+  begin
+    output.tariffa = GRATUITO
+    output.prezzo = 0.00  
+  end	
+else
+  if visita.eta <= 17
+    begin
+      output.tariffa = RIDOTTO
+      output.prezzo = output.prezzo / 2
+    end
+  else	
+    if ( visita.eta <= 25 ) and ( visita.studente ) then
+      begin
+        output.tariffa = STUDENTE
+        output.prezzo = 9
+      end  
+    else
+      if visita.eta > 65
+        begin
+          output.tariffa = SENIOR
+          output.prezzo = 10
+        end
+      else
+        output.tariffa = INTERO
+
+if ( visita.orario > 17:00 ) and ( ( pGiorno * 0.7 ) < output.prezzo ) then
+  begin
+     output.prezzo = pGiorno * 0.7  
+     output.tariffa = SERALE
+  end
+
+if ( visita.giorno IN ( MAR, MER, GIO, VEN ) ) and ( visita.residente ) and ( output.tariffa <> GRATUITO ) and ( output.prezzo > 2) then
+  output.prezzo -= 2
+
+if ( visita.mostra ) and ( output.tariffa <> GRATUITO ) then
+  ouput.prezzo += 5
+
+output.prezzo = output.prezzo * visita.gruppo
+if visita.gruppo > 10 then
+  output.prezzo = output.prezzo * 0.9
+
+output.prezzo = round( output.prezzo, 2 ) 
+end
+else
+exit

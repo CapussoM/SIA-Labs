@@ -1,0 +1,51 @@
+FUNZIONE calcImpSped(
+peso Float
+destinazione stringa
+express boolean
+isole boolean
+TotaleCarrello Float
+cliente (Premium, standard)
+)
+{
+float tariffa = 0
+Boolean SpedizioneGratuita = false
+stringa errore = null
+if peso>50
+errore = 'peso eccessivo'
+return
+if destinazione='EXTRA UE' and express=true
+errore='EXPRESS NON DISPONIBILE'
+return
+tariffa=0
+if destinazione='italia'
+tariffa=5
+else if destinazione='ue'
+tariffa=12
+else
+tariffa=25
+fload aumenta=0
+if peso>2
+float diff = (peso-2)
+diff = roundEccesso(diff, 0)
+if destinazione='italia'
+aumenta=diff1.5
+else
+aumenta=diff3
+if isola=true and destinazione='italia'
+aumenta=aumenta+4
+tariffa=tariffa+aumenta
+if express=true
+tariffa=tariffa*2
+if (TotaleCarrello>=50 and destinazione='italia') or (TotaleCarrello>=100 and destinazione='ue')
+if express=false
+tariffa=0
+SpedizioneGratuita=true
+else
+tariffa=tariffa/2
+if cliente='Premium' and peso<30
+tariffa=tariffa*0.8
+if SpedizioneGratuita=false and tariffa<4.5
+tariffa=4.5
+tariffa=round(tariffa,2)
+return tariffa, SpedizioneGratuita, errore
+}

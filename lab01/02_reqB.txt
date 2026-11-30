@@ -1,0 +1,53 @@
+Gruppo B
+Funzione: calcolo dei costi di spedizione di un ordine
+input:
+Peso Float
+destinazione stringa
+express boolean
+isole boolean
+TotaleCarrello Float
+Cliente (Premium, standard)
+R1:
+Se il peso è maggiore di 50 Kg dare errore 'peso eccessivo'
+R2:
+Se destinazione è "EXTRA UE " e la consegna è express da un errore 'EXPRESS NON DISPONIBILE'
+R3:
+Se destinazione è "ITALIA" impostare tariffa=5, se 'UE' tariffa=12 invece se 'EXTRA_UE' tariffa=25
+R4:
+Se il peso è superiore a 2 kg, aumentare la tariffa di un importo pari ai kg eccedenti i 2, arrotondati per eccesso al kg intero, moltiplicati per 1,50 se la destinazione è ITALIA, altrimenti per 3
+R5:	
+Se la consegna avviene su un'isola italiana la tariffa è aumentata di 4
+R6:
+Se la consegna è express la tariffa raddoppia
+R7:
+Se TotaleCarrello è maggiore o uguale a 50 e la destinazione è italia la consegna standard è gratuita mentre se è express prende il valore della tariffa calcolata (Non raddoppianto da R6). la stessa regola si applica anche alla condizione TotaleCarrello>=100 e Destinazione UE
+R8:
+Se il cliente è premium e il peso della spedizione è inferiore a 30 la tariffa è scontata del 20%
+R9:
+La tariffa minima se la spedizione non è gratutita è 4.5
+R10:
+Arrotonda la tariffa a 2 decimali
+output:
+tariffa float
+SpedizioneGratuita Boolean
+errore stringa
+Esempio 1:
+Peso 300
+destinazione ITALIA
+express false
+isole false
+TotaleCarrello 500
+Cliente STANDARD
+tariffa 0
+SpedizioneGratuita false
+errore PESO ECCESSIVO
+Esempio 2:
+Peso 30
+destinazione ITALIA
+express false
+isole false
+TotaleCarrello 500
+Cliente STANDARD
+tariffa 0
+SpedizioneGratuita true
+errore ''

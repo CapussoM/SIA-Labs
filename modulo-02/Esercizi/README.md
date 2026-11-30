@@ -9,7 +9,7 @@ La cartella `music-analytics-api/tests_goal/` contiene invece 5 test, 4 dei qual
 | Cartella | Blocco della presentazione | Schede |
 |---|---|---|
 | `00_Preparazione/` | 01 App Claude · 02 VS Code · 04 Git | app_claude, vscode, git_base |
-| `01_Understand/` | 05 Primi prompt | ex1_understand, ex2 (bug della media) |
+| `01_Understand/` | 05 Primi prompt | ex1_understand, ex2 (bug della media), ex3 · ex4 (bug di business senza e con le regole) |
 | `02_Explore/` | 05 Primi prompt · 06 Ragionamento | explore (/init), think |
 | `03_ClaudeMD/` | 07 Memoria | classify, update |
 | `04_Interazione/` | 03 Loop agentico · 05 Prompt, scorciatoie e shell | agentic_loop, prompt_semplici, menzioni_shell, vago_specifico |

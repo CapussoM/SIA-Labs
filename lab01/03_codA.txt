@@ -1,0 +1,41 @@
+errore=''
+if ( giorno = 'Luendì' ) then
+errore = 'MUSEO_CHIUSO'
+ELSE
+if ( orario < 9 and orario > 18  ) then
+errore = 'FUORI_ORARIO'
+else
+tariffa='INTERO'
+prezzo = 15
+if giorno = 'sabato' or giorrno = 'domenica' then
+  prezzo = 18
+    
+prezzo_base = prezzo
+
+if eta < 6 then
+  prezzo = 0
+  tariffa='gratuito'
+else if eta < 18 then
+  prezzo = prezzo / 2
+  tariffa='ridotto'
+else if eta < 25 and studente then
+  prezzo = 9
+  tariffa='studente'
+else if eta > 65 then
+  prezzo = 10
+  tariffa='senior'
+
+if orario > 17 and prezzo_base * 0.7 < prezzo then
+  prezzo = prezzo_base *0.7
+  tariffa='serale'
+
+if ( giorno <> 'sabato' and giorno <> 'domenica' ) and residente and ( prezzo -2 > 2 ) then
+  prezzo = prezzo -2
+if mostra and prezzo <> 0 then
+prezzo = prezzo + 5
+if gruppo > 10 then
+prezzo = ( prezzo * gruppo ) * 0.9
+prezzo = ROUND(prezzo,2)
+end
+end
+RETURN { prezzo, tariffa, errore }
