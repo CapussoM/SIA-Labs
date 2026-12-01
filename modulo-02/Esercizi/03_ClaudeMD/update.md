@@ -9,4 +9,4 @@ Start Claude Code with claude.
 Use @routes.py to ask Claude what error handling patterns it observes.
 Ask Claude whether those patterns are documented in CLAUDE.md.
 If they aren't, ask Claude to update CLAUDE.md.
-Use /exit to exit Claude Code.
+Quando hai finito, digita `/exit` per uscire da Claude Code.

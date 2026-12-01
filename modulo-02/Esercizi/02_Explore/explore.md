@@ -23,4 +23,4 @@ Avvia Claude Code con `claude` in `music-analytics-api/`.
 
 Quando hai finito, digita `/exit` per uscire da Claude Code.
 
-**Cosa osservare:** quali file ha letto Claude per rispondere? La sua descrizione corrisponde all'albero qui sopra? Il `CLAUDE.md` servirà di nuovo in `03_ClaudeMD/`: se vuoi lasciare pulito l'originale, cancellalo o lavora su una copia (`cp -R music-analytics-api music-lab-explore`).
+**Cosa osservare:** quali file ha letto Claude per rispondere? La sua descrizione corrisponde all'albero qui sopra? Il `CLAUDE.md` servirà di nuovo in `03_ClaudeMD/`: a fine esercizio puoi cancellarlo con `git clean -f CLAUDE.md`.

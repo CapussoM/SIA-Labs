@@ -1,6 +1,6 @@
 # Esercizi pratici · Claude Code
 
-Schede brevi, una per concetto, da fare subito dopo la slide corrispondente. Quasi tutte usano il progetto condiviso **`music-analytics-api/`** (Flask, dati in memoria). Gli esercizi che modificano file indicano di lavorare su una copia (`cp -R music-analytics-api music-lab-<nome>`), così l'originale resta pulito per i gruppi successivi.
+Schede brevi, una per concetto, da fare subito dopo la slide corrispondente. Quasi tutte usano il progetto condiviso **`music-analytics-api/`** (Flask, dati in memoria). Si lavora sempre direttamente in `music-analytics-api/`, che è sotto git: a fine esercizio annulla tutto con `git restore . && git clean -fd .` dalla cartella `music-analytics-api/` (tocca solo quella cartella). Prima di iniziare, `git status` deve essere pulito.
 
 Test del progetto (senza dipendenze esterne): `python3 -m unittest discover -s tests -v` dalla cartella `music-analytics-api/`.
 
