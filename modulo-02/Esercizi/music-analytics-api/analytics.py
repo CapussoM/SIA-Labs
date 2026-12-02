@@ -1,7 +1,7 @@
 """Music Analytics Functions."""
 
 
-def calculate_album_stats(albums, min_tracks=5, multiplier=1.2):
+def calculate_album_stats(albums, min_tracks=15, multiplier=1.2):
     """Process album data and return statistics for qualifying albums.
     
     Filters albums with track counts above min_tracks, applies a popularity
