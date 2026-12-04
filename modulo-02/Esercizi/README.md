@@ -15,7 +15,7 @@ La cartella `music-analytics-api/tests_goal/` contiene invece 5 test, 4 dei qual
 | `04_Interazione/` | 03 Loop agentico · 05 Prompt, scorciatoie e shell | agentic_loop, prompt_semplici, menzioni_shell, vago_specifico |
 | `05_Permessi/` | 06 Permessi | modalita, plan_assessment |
 | `06_Ragionamento/` | 03 Interfacce e controlli · 06 Ragionamento | modello_effort |
-| `07_Workflow/` | 07 Workflow | fix_con_test, git_con_claude |
+| `07_Workflow/` | 07 Workflow | fix_con_test, git_con_claude, feature_guidata (progetto guidato, 30–35 min) |
 | `08_Contesto/` | 08 Contesto e costi | context_crescita, classify_costi, skill_costo, claudemd_snello |
 | `09_Checkpoint/` | 08 Checkpoint e rewind | rewind_doppio_esc, riformula, limiti_bash |
 | `10_Sessioni/` | 08 Resume, branch e fork | resume, branch_fork |
