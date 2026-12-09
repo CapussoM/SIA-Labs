@@ -1,4 +1,4 @@
-def calculate_album_stats(albums, min_tracks=20, multiplier=1.2):
+def calculate_album_stats(albums, min_tracks=10, multiplier=1.2):
     """Process album data and return statistics for qualifying albums."""
     output = []
     for album in albums:

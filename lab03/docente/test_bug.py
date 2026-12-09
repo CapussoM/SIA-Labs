@@ -1,10 +1,10 @@
-"""Test dei 16 bug del Lab 03 · SOLO DOCENTE.
+"""Test dei bug del Lab 03 · SOLO DOCENTE.
 
 Ogni test corrisponde a un bug (il nome comincia con il codice del bug)
 e controlla una regola di business scritta nella docstring della funzione.
 
 Uso, dalla cartella lab03:
-    python3 docente/test_bug.py bicicitta          # versione dei team: 16 test falliti
+    python3 docente/test_bug.py bicicitta          # versione dei team: 34 test falliti
     python3 docente/test_bug.py docente/corretto   # versione corretta: tutti verdi
 
 Ogni test fallisce solo per il proprio bug: se un team dichiara un bug,
@@ -26,6 +26,9 @@ from noleggio.cauzioni import rimborso_cauzione        # noqa: E402
 from noleggio.fedelta import punti_guadagnati          # noqa: E402
 from noleggio.tessere import tessera_valida            # noqa: E402
 from noleggio.abbonamenti import scadenza_abbonamento  # noqa: E402
+from noleggio.comitive import prezzo_comitiva          # noqa: E402
+from noleggio.orari import fascia_oraria               # noqa: E402
+from noleggio.valutazioni import media_valutazioni     # noqa: E402
 
 
 class TestBugTariffe(unittest.TestCase):
@@ -45,6 +48,10 @@ class TestBugTariffe(unittest.TestCase):
         # R2 + R4: 75 minuti -> 60 -> 2 blocchi, di sabato senza maggiorazione
         self.assertEqual(costo_noleggio(75, "bici", 6, True), 200)
 
+    def test_A5_tetto_ebike(self):
+        # R5: 15 ore di ebike costano al massimo 25,00 €
+        self.assertEqual(costo_noleggio(900, "ebike", 1, False), 2500)
+
 
 class TestBugCauzioni(unittest.TestCase):
     def test_B1_penale_su_tutti_i_minuti(self):
@@ -58,6 +65,10 @@ class TestBugCauzioni(unittest.TestCase):
     def test_B3_cauzione_ebike(self):
         # R1: la cauzione ebike è 100,00 €
         self.assertEqual(rimborso_cauzione("ebike", 0, 0), 10000)
+
+    def test_B4_tolleranza_abbonati(self):
+        # R2: per gli abbonati 18 minuti di ritardo sono tollerati
+        self.assertEqual(rimborso_cauzione("bici", 18, 0, True), 5000)
 
 
 class TestBugFedelta(unittest.TestCase):
@@ -73,6 +84,10 @@ class TestBugFedelta(unittest.TestCase):
         # R2: 10 punti x 1,5 = 15
         self.assertEqual(punti_guadagnati(1000, "argento", False), 15)
 
+    def test_C4_platino_per_difetto(self):
+        # R2: 7 punti x 2,5 = 17,5 -> 17
+        self.assertEqual(punti_guadagnati(700, "platino", False), 17)
+
 
 class TestBugTessere(unittest.TestCase):
     def test_D1_spazi_ignorati(self):
@@ -87,6 +102,10 @@ class TestBugTessere(unittest.TestCase):
         # R1 + R5: al posto del secondo trattino c'è una barra
         self.assertFalse(tessera_valida("BC-012345/P"))
 
+    def test_D4_codice_di_prova(self):
+        # R6: il codice di prova del costruttore non è mai valido
+        self.assertFalse(tessera_valida("BC-000000-A"))
+
 
 class TestBugAbbonamenti(unittest.TestCase):
     def test_E1_dicembre_passa_all_anno_dopo(self):
@@ -100,6 +119,61 @@ class TestBugAbbonamenti(unittest.TestCase):
     def test_E3_annuale_dal_29_febbraio(self):
         # R3: 29 febbraio 2028 -> 28 febbraio 2029 (e nessun errore)
         self.assertEqual(scadenza_abbonamento(date(2028, 2, 29), "annuale"), date(2029, 2, 28))
+
+    def test_E4_trimestrale_tre_mesi(self):
+        # R3: 15 marzo -> 15 giugno, non 90 giorni dopo
+        self.assertEqual(scadenza_abbonamento(date(2026, 3, 15), "trimestrale"), date(2026, 6, 15))
+
+
+# Fase 2 · bug sui casi limite
+
+class TestBugComitive(unittest.TestCase):
+    def test_G1_cinque_persone_hanno_lo_sconto(self):
+        self.assertEqual(prezzo_comitiva(5, 1000), 4500)
+
+    def test_G2_dieci_persone_hanno_il_venti(self):
+        self.assertEqual(prezzo_comitiva(10, 1000), 8000)
+
+    def test_G3_zero_persone_errore(self):
+        with self.assertRaises(ValueError):
+            prezzo_comitiva(0, 1000)
+
+    def test_G4_trenta_persone_ammesse(self):
+        self.assertEqual(prezzo_comitiva(30, 1000), 24000)
+
+
+class TestBugOrari(unittest.TestCase):
+    def test_H1_le_sei_sono_giorno(self):
+        self.assertEqual(fascia_oraria("06:00"), "giorno")
+
+    def test_H2_le_venti_sono_sera(self):
+        self.assertEqual(fascia_oraria("20:00"), "sera")
+
+    def test_H3_ore_24_errore(self):
+        with self.assertRaises(ValueError):
+            fascia_oraria("24:00")
+
+    def test_H4_minuti_60_errore(self):
+        with self.assertRaises(ValueError):
+            fascia_oraria("10:60")
+
+    def test_H5_testo_troppo_lungo_errore(self):
+        with self.assertRaises(ValueError):
+            fascia_oraria("10:30:00")
+
+
+class TestBugValutazioni(unittest.TestCase):
+    def test_J1_zero_si_ignora(self):
+        self.assertEqual(media_valutazioni([0, 4]), 4.0)
+
+    def test_J2_cinque_vale(self):
+        self.assertEqual(media_valutazioni([5, 4]), 4.5)
+
+    def test_J3_tutti_fuori_intervallo(self):
+        self.assertIsNone(media_valutazioni([7, 9]))
+
+    def test_J4_mezzo_per_eccesso(self):
+        self.assertEqual(media_valutazioni([3, 3, 3, 4]), 3.3)
 
 
 if __name__ == "__main__":

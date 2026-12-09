@@ -4,7 +4,7 @@ Tutti gli importi sono in centesimi di euro (100 = 1,00 €).
 """
 
 TARIFFA_BLOCCO = {"bici": 100, "ebike": 200}   # centesimi per blocco di 30 minuti
-TETTO = {"bici": 1200, "ebike": 2500}           # costo massimo di un noleggio
+TETTO = {"bici": 1200, "ebike": 2000}           # costo massimo di un noleggio
 MINUTI_BLOCCO = 30
 MINUTI_GRATIS_ABBONATI = 15
 MAGGIORAZIONE_WEEKEND = 20                       # percentuale

@@ -1,8 +1,8 @@
-# Foglio risposte
+# Foglio risposte · Fase 1
 
 **Team:** ____________________
 
-Una riga per ogni bug. Nella colonna *Round* scrivete 1 o 2.
+Una riga per ogni bug. I test della fase 2 non vanno qui: si scrivono in `casi_limite.py`. Nella colonna *Round* scrivete 1 o 2.
 
 | # | Round | File e funzione (riga) | Regola violata | Valori in ingresso | Risultato atteso | Risultato del codice | Correzione in pseudocodice (facoltativa) |
 |---|---|---|---|---|---|---|---|
@@ -24,6 +24,12 @@ Una riga per ogni bug. Nella colonna *Round* scrivete 1 o 2.
 | 16 | | | | | | | |
 | 17 | | | | | | | |
 | 18 | | | | | | | |
+| 19 | | | | | | | |
+| 20 | | | | | | | |
+| 21 | | | | | | | |
+| 22 | | | | | | | |
+| 23 | | | | | | | |
+| 24 | | | | | | | |
 
 Esempio di riga compilata (inventata, non è un bug del progetto):
 

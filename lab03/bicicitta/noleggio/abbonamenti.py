@@ -1,6 +1,6 @@
 """Scadenza degli abbonamenti BiciCittà."""
 
-from datetime import date
+from datetime import date, timedelta
 
 GIORNI_NEL_MESE = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
@@ -17,6 +17,23 @@ def giorni_nel_mese(anno, mese):
     return GIORNI_NEL_MESE[mese - 1]
 
 
+def aggiungi_mesi(inizio, mesi):
+    """Lo stesso giorno, il numero di mesi indicato dopo (da 1 a 11).
+
+    Se quel giorno non esiste nel mese di arrivo, restituisce l'ultimo
+    giorno di quel mese.
+    """
+    anno = inizio.year
+    mese = inizio.month + mesi
+    if mese > 12:
+        mese = mese - 12
+    giorno = inizio.day
+    ultimo = GIORNI_NEL_MESE[mese - 1]
+    if giorno > ultimo:
+        giorno = ultimo
+    return date(anno, mese, giorno)
+
+
 def scadenza_abbonamento(inizio, tipo):
     """Calcola la data di scadenza di un abbonamento.
 
@@ -24,28 +41,26 @@ def scadenza_abbonamento(inizio, tipo):
 
     Parametri
       inizio  data di inizio (datetime.date)
-      tipo    "mensile" oppure "annuale"
+      tipo    "mensile", "trimestrale" oppure "annuale"
 
     Regole di business
       R1  Il mensile scade lo stesso giorno del mese successivo:
           10 marzo 2026 -> 10 aprile 2026; 15 dicembre 2026 -> 15 gennaio 2027.
-      R2  Se quel giorno non esiste nel mese successivo, scade l'ultimo
+      R2  Se quel giorno non esiste nel mese di scadenza, scade l'ultimo
           giorno di quel mese: 31 gennaio 2026 -> 28 febbraio 2026,
           31 gennaio 2028 -> 29 febbraio 2028 (il 2028 è bisestile).
-      R3  L'annuale scade lo stesso giorno dell'anno successivo.
+      R3  Il trimestrale scade lo stesso giorno di tre mesi dopo, con la
+          stessa regola R2: 15 marzo 2026 -> 15 giugno 2026,
+          30 novembre 2026 -> 28 febbraio 2027.
+      R4  L'annuale scade lo stesso giorno dell'anno successivo.
           Chi inizia il 29 febbraio scade il 28 febbraio dell'anno dopo.
-      R4  Un tipo diverso da "mensile" e "annuale" è un errore (ValueError).
+      R5  Un tipo diverso da quelli elencati è un errore (ValueError).
     """
     if tipo == "mensile":
-        anno = inizio.year
-        mese = inizio.month + 1
-        if mese > 12:
-            mese = 1
-        giorno = inizio.day
-        ultimo = GIORNI_NEL_MESE[mese - 1]
-        if giorno > ultimo:
-            giorno = ultimo
-        return date(anno, mese, giorno)
+        return aggiungi_mesi(inizio, 1)
+
+    if tipo == "trimestrale":
+        return inizio + timedelta(days=90)
 
     if tipo == "annuale":
         return date(inizio.year + 1, inizio.month, inizio.day)

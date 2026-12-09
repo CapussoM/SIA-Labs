@@ -19,6 +19,8 @@ def tessera_valida(codice):
           viene copiato da un'email o da un foglio di calcolo).
       R5  Qualsiasi altro formato non è valido: la funzione restituisce
           False e non solleva errori.
+      R6  BC-000000-A è il codice di prova del costruttore dei lettori:
+          ha la lettera giusta, ma non è mai una tessera valida.
     """
     codice = codice.upper()
 
